@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hostel Maintenance System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- ✅ Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">🏠 Hostel Maintenance</div>
+        <ul>
+            <li><a href="#" onclick="showSection('login')">Login</a></li>
+            <li><a href="#" onclick="showSection('register')">Register</a></li>
+            <li><a href="#" onclick="showSection('home')">Home</a></li>
+            <li><a href="#" onclick="showSection('add')">Add Complaint</a></li>
+            <li><a href="#" onclick="showSection('view')">View Complaints</a></li>
+        </ul>
+    </nav>
+
+    <!-- ✅ Sections -->
+    <main class="container">
+
+        <!-- 🔑 Login Section (Default Active) -->
+        <section id="login" class="section active">
+            <div class="auth-container">
+                <h2>🔑 Student Login</h2>
+                <form id="loginForm" class="auth-form">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+                <p class="auth-extra">
+                    Don’t have an account? <a href="#" onclick="showSection('register')">Register here</a>
+                </p>
+                <p id="loginMsg"></p>
+            </div>
+        </section>
+
+        <!-- 📝 Registration Section -->
+        <section id="register" class="section">
+            <div class="auth-container">
+                <h2>📝 Student Registration</h2>
+                <form id="registerForm" class="auth-form">
+                    <input type="text" id="regName" placeholder="Full Name" required>
+                    <input type="text" id="regRoom" placeholder="Room Number/Block" required>
+                    <input type="text" id="regContact" placeholder="Contact" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="password" id="regPassword" placeholder="Password" required>
+                    <button type="submit">Register</button>
+                </form>
+                <p class="auth-extra">
+                    Already have an account? <a href="#" onclick="showSection('login')">Login here</a>
+                </p>
+                <p id="registerMsg"></p>
+            </div>
+        </section>
+
+        <!-- 🏠 Home Section -->
+        <section id="home" class="section">
+            <h2>Welcome to Hostel Maintenance System</h2>
+            <p>
+                Managing hostel maintenance has never been easier. 
+                With this system, students can quickly <strong>report issues</strong>, 
+                track complaint statuses, and ensure that maintenance staff can respond promptly.
+            </p>
+
+            <h3>✨ Features</h3>
+            <ul class="features-list">
+                <li>➕ Easy complaint submission for students</li>
+                <li>📋 Centralized list of all complaints</li>
+                <li>⚡ Track issues in real-time (Pending / Resolved)</li>
+                <li>📅 Automatic complaint date logging</li>
+                <li>📞 Contact details for quick communication</li>
+            </ul>
+
+            <h3>🛠 How It Works</h3>
+            <ol class="steps-list">
+                <li>Register and Login as a student.</li>
+                <li>Go to <strong>Add Complaint</strong> and fill out the form with issue details.</li>
+                <li>Your complaint will be recorded with the status <strong>Pending</strong>.</li>
+                <li>The hostel maintenance team will update the status to <strong>Resolved</strong> once fixed.</li>
+                <li>Check the progress anytime in the <strong>View Complaints</strong> section.</li>
+            </ol>
+
+            <div class="info-box">
+                <p>💡 Tip: Always provide a valid contact number so that the maintenance staff can reach you if needed.</p>
+            </div>
+        </section>
+
+        <!-- ➕ Add Complaint Section -->
+<section id="add" class="section">
+    <h2>➕ Add New Complaint</h2>
+    <form id="complaintForm" class="complaint-form">
+        <input type="text" id="name" placeholder="Student Name" required>
+        <input type="text" id="room" placeholder="Room Number/Block" required>
+        <input type="text" id="contact" placeholder="Contact" required>
+        <input type="date" id="complaint_date" required>
+        <input type="text" id="delay_duration" placeholder="Delay Duration (e.g., 2 days)" required>
+        <input type="text" id="issue_type" placeholder="Issue Type (Electrical / Plumbing / etc.)" required>
+        <textarea id="description" placeholder="Describe the Problem"></textarea>
+        
+        <button type="submit">Submit Complaint</button>
+    </form>
+    <p id="responseMsg"></p>
+</section>
+
+        <!-- 📋 View Complaints Section -->
+        <section id="view" class="section">
+            <h2>📋 Complaints List</h2>
+            <div id="complaintsList">Loading...</div>
+        </section>
+    </main>
+
+    <!-- ✅ Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- About -->
+            <div class="footer-section">
+                <h3>About</h3>
+                <p>
+                    The Hostel Maintenance System is designed to make complaint reporting faster, 
+                    more transparent, and student-friendly.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#" onclick="showSection('home')">🏠 Home</a></li>
+                    <li><a href="#" onclick="showSection('add')">➕ Add Complaint</a></li>
+                    <li><a href="#" onclick="showSection('view')">📋 View Complaints</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>📍 Hostel Maintenance, Bengaluru</p>
+                <p>📧 support@HMS.com</p>
+                <p>📞 +91 9972028267</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Hostel Maintenance | Built with ❤️ by BGSIT</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
